@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panadería y Pastelería Pan Concordia C.A — San Cristóbal, Táchira</title>
+<meta name="description" content="Panadería y pastelería artesanal en San Cristóbal, Táchira. Pan fresco, tortas personalizadas y pasteles para cada ocasión. Pedidos anticipados por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@300;400;600&display=swap');
+
+:root {
+  --primary: #22C55E;
+  --bg: #FFFBF5;
+  --surface: #FFFFFF;
+  --text: #2D1B09;
+  --sub: #7C5A3E;
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(45,27,9,0.08);
+  --font-h: 'Cormorant Garamond', Georgia, serif;
+  --font-b: 'Nunito', system-ui, sans-serif;
+}
+
+* { box-sizing:border-box; margin:0; padding:0 }
+html { scroll-behavior:smooth }
+body { font-family:var(--font-b); background:var(--bg); color:var(--text); line-height:1.6; }
+h1,h2,h3,h4 { font-family:var(--font-h); line-height:1.15; }
+
+@keyframes fadeUp   { from { opacity:0; transform:translateY(32px) } to { opacity:1; transform:none } }
+@keyframes fadeLeft { from { opacity:0; transform:translateX(-32px) } to { opacity:1; transform:none } }
+@keyframes scaleIn  { from { opacity:0; transform:scale(.92) } to { opacity:1; transform:scale(1) } }
+@keyframes morphBlob {
+  0%,100% { border-radius:60% 40% 30% 70% / 60% 30% 70% 40% }
+  33%     { border-radius:30% 60% 70% 40% / 50% 60% 30% 60% }
+  66%     { border-radius:40% 60% 55% 45% / 35% 65% 45% 55% }
+}
+@keyframes floatY   { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-16px) } }
+@keyframes shimmer  { from { background-position:200% center } to { background-position:-200% center } }
+@keyframes spin     { to { transform:rotate(360deg) } }
+@keyframes pulse    { 0%,100% { opacity:1 } 50% { opacity:.5 } }
+
+.reveal,.reveal-l,.reveal-r,.reveal-s { opacity:1; transform:none }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal   { opacity:0; transform:translateY(28px);  transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1) }
+  .reveal-l { opacity:0; transform:translateX(-28px); transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1) }
+  .reveal-r { opacity:0; transform:translateX(28px);  transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1) }
+  .reveal-s { opacity:0; transform:scale(.94);        transition:opacity .6s ease,transform .6s ease }
+  .reveal.v,.reveal-l.v,.reveal-r.v,.reveal-s.v { opacity:1; transform:none }
+  .d1{transition-delay:.05s}.d2{transition-delay:.1s}.d3{transition-delay:.15s}
+  .d4{transition-delay:.2s}.d5{transition-delay:.25s}.d6{transition-delay:.3s}
+  .d7{transition-delay:.35s}.d8{transition-delay:.4s}
+}
+
+.card-lift { transition:transform .25s ease,box-shadow .25s ease; cursor:pointer }
+.card-lift:hover { transform:translateY(-8px) rotate(0.5deg); box-shadow:0 24px 56px rgba(0,0,0,.13) }
+
+.btn-shine { position:relative; overflow:hidden; }
+.btn-shine::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);
+  background-size:200% 100%;
+  animation:shimmer 2.5s infinite;
+}
+
+.blob {
+  position:absolute; pointer-events:none; z-index:0;
+  border-radius:60% 40% 30% 70% / 60% 30% 70% 40%;
+  animation:morphBlob 9s ease-in-out infinite;
+  filter:blur(40px);
+}
+
+.float { animation:floatY 5s ease-in-out infinite }
+
+.grain::before {
+  content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  opacity:.45;
+}
+
+.cut-top    { clip-path:polygon(0 5%,100% 0,100% 100%,0 100%) }
+.cut-bottom { clip-path:polygon(0 0,100% 0,100% 95%,0 100%) }
+.cut-both   { clip-path:polygon(0 5%,100% 0,100% 95%,0 100%) }
+
+#hero { position:relative; overflow:hidden;
+  background: radial-gradient(ellipse 70% 60% at 30% 60%, rgba(255,210,140,.45) 0%, transparent 55%),
+              radial-gradient(ellipse 50% 70% at 80% 30%, rgba(255,180,120,.3) 0%, transparent 50%),
+              var(--bg); }
+#hero .blob-1 { width:400px;height:400px;top:-100px;left:-100px;
+  background:rgba(255,200,140,.25); animation-duration:12s; }
+
+/* ═══ NAV ═══════════════════════════════════════════════════════════════ */
+nav {
+  position:sticky; top:0; z-index:1000;
+  background:rgba(255,251,245,0.92); backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(45,27,9,0.06);
+  padding:0 5%;
+}
+.nav-inner {
+  max-width:1200px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  height:72px;
+}
+.nav-logo {
+  font-family:var(--font-h); font-size:1.5rem; font-weight:600;
+  color:var(--text); text-decoration:none; letter-spacing:-.01em;
+}
+.nav-logo span { color:var(--primary); }
+.nav-links { display:flex; align-items:center; gap:32px; list-style:none; }
+.nav-links a {
+  font-family:var(--font-b); font-size:.9rem; font-weight:600;
+  color:var(--sub); text-decoration:none;
+  transition:color .2s ease; cursor:pointer;
+}
+.nav-links a:hover { color:var(--text); }
+.nav-cta {
+  background:linear-gradient(135deg,#F59E0B,#D97706);
+  color:#fff; border:none; border-radius:50px;
+  padding:10px 24px; font-family:var(--font-b); font-size:.88rem; font-weight:600;
+  cursor:pointer; text-decoration:none;
+  transition:transform .2s ease, box-shadow .2s ease;
+  box-shadow:0 4px 16px rgba(217,119,6,.3);
+}
+.nav-cta:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(217,119,6,.4); }
+#menu-btn {
+  display:none; background:none; border:none; cursor:pointer;
+  padding:8px; border-radius:8px;
+  transition:background .2s;
+}
+#menu-btn:hover { background:rgba(45,27,9,.06); }
+#mobile-menu {
+  display:none; flex-direction:column; gap:0;
+  background:rgba(255,251,245,0.98); backdrop-filter:blur(14px);
+  padding:16px 5% 24px; border-top:1px solid rgba(45,27,9,.06);
+}
+#mobile-menu.open { display:flex; }
+#mobile-menu a {
+  font-family:var(--font-b); font-size:1rem; font-weight:600;
+  color:var(--sub); text-decoration:none; padding:14px 0;
+  border-bottom:1px solid rgba(45,27,9,.05);
+  transition:color .2s;
+}
+#mobile-menu a:hover { color:var(--text); }
+#mobile-menu .mob-cta {
+  margin-top:16px; text-align:center;
+  background:linear-gradient(135deg,#F59E0B,#D97706);
+  color:#fff; border-radius:50px; padding:14px;
+  font-weight:600; border:none;
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta-desktop { display:none; }
+  #menu-btn { display:flex; align-items:center; justify-content:center; }
+}
+
+/* ═══ HERO ═══════════════════════════════════════════════════════════════ */
+#hero {
+  min-height:100vh; display:flex; align-items:center;
+  padding:120px 5% 80px;
+}
+.hero-inner {
+  max-width:1200px; margin:0 auto; width:100%;
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  position:relative; z-index:2;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.25);
+  border-radius:50px; padding:8px 18px;
+  font-size:.82rem; font-weight:600; color:#16a34a;
+  margin-bottom:24px;
+}
+.hero-badge svg { flex-shrink:0; }
+.hero-headline {
+  font-family:var(--font-h); font-style:italic;
+  font-size:clamp(42px,6vw,76px);
+  color:var(--text); margin-bottom:24px;
+  line-height:1.08;
+}
+.hero-headline em { color:var(--primary); font-style:italic; }
+.hero-sub {
+  font-size:clamp(.95rem,1.8vw,1.1rem); color:var(--sub);
+  font-weight:400; max-width:480px; margin-bottom:40px; line-height:1.7;
+}
+.hero-actions { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+.btn-primary {
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg,var(--primary),#16a34a);
+  color:#fff; border-radius:50px; padding:14px 32px;
+  font-family:var(--font-b); font-size:.95rem; font-weight:600;
+  text-decoration:none; cursor:pointer; border:none;
+  transition:transform .25s ease, box-shadow .25s ease;
+  box-shadow:0 6px 24px rgba(34,197,94,.35);
+}
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(34,197,94,.45); }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; border:1.5px solid rgba(45,27,9,.2);
+  color:var(--text); border-radius:50px; padding:13px 28px;
+  font-family:var(--font-b); font-size:.95rem; font-weight:600;
+  text-decoration:none; cursor:pointer;
+  transition:border-color .25s, background .25s;
+}
+.btn-ghost:hover { border-color:var(--primary); background:rgba(34,197,94,.05); }
+.hero-visual {
+  position:relative; display:flex; align-items:center; justify-content:center;
+}
+.hero-bread-circle {
+  width:clamp(260px,38vw,440px); height:clamp(260px,38vw,440px);
+  border-radius:50%;
+  background:radial-gradient(ellipse at 35% 40%, rgba(255,210,120,.7), rgba(255,160,60,.4) 60%, rgba(200,100,30,.15));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 32px 80px rgba(200,120,40,.2), inset 0 0 60px rgba(255,255,255,.3);
+  position:relative;
+}
+.hero-bread-svg { width:65%; height:65%; opacity:.9; }
+.hero-deco-1 {
+  position:absolute; top:5%; right:5%;
+  width:80px; height:80px; border-radius:50%;
+  background:radial-gradient(circle, rgba(34,197,94,.2), transparent 70%);
+  animation:floatY 4s ease-in-out infinite;
+}
+.hero-deco-2 {
+  position:absolute; bottom:10%; left:-10%;
+  width:120px; height:120px; border-radius:50%;
+  background:radial-gradient(circle, rgba(245,158,11,.15), transparent 70%);
+  animation:floatY 6s ease-in-out infinite reverse;
+}
+#hero .blob-2 {
+  width:300px; height:300px; bottom:-80px; right:-80px;
+  background:rgba(34,197,94,.1); animation-duration:14s;
+}
+@media(max-width:768px){
+  .hero-inner { grid-template-columns:1fr; text-align:center; gap:40px; }
+  .hero-sub { margin:0 auto 32px; }
+  .hero-actions { justify-content:center; }
+  .hero-visual { display:none; }
+}
+
+/* ═══ SECTION COMMONS ════════════════════════════════════════════════════ */
+.section-label {
+  display:inline-block; font-family:var(--font-b);
+  font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--primary); margin-bottom:14px;
+}
+.section-title {
+  font-family:var(--font-h); font-size:clamp(28px,4vw,48px);
+  color:var(--text); margin-bottom:16px; line-height:1.15;
+}
+.section-sub {
+  font-size:1rem; color:var(--sub); max-width:560px; line-height:1.7;
+}
+.section-header { text-align:center; margin-bottom:60px; }
+.section-header .section-sub { margin:0 auto; }
+.container { max-width:1200px; margin:0 auto; padding:0 5%; }
+section { padding:100px 0; }
+
+/* ═══ SERVICIOS ══════════════════════════════════════════════════════════ */
+#servicios { background:var(--bg); }
+.services-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:28px;
+}
+.service-card {
+  background:var(--surface); border-radius:var(--radius);
+  padding:32px 28px; box-shadow:var(--shadow);
+  border:1px solid rgba(45,27,9,.06);
+  position:relative; overflow:hidden;
+}
+.service-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--primary),#16a34a);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .35s ease;
+}
+.service-card:hover::before { transform:scaleX(1); }
+.service-icon {
+  width:52px; height:52px; border-radius:14px;
+  background:linear-gradient(135deg,rgba(34,197,94,.12),rgba(34,197,94,.04));
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px; flex-shrink:0;
+}
+.service-icon svg { width:26px; height:26px; }
+.service-name {
+  font-family:var(--font-h); font-size:1.3rem; font-weight:600;
+  color:var(--text); margin-bottom:10px;
+}
+.service-desc { font-size:.88rem; color:var(--sub); line-height:1.65; margin-bottom:16px; }
+.service-price {
+  display:inline-block; font-size:.82rem; font-weight:600;
+  color:var(--primary); background:rgba(34,197,94,.1);
+  border-radius:50px; padding:5px 14px;
+}
+
+/* ═══ FEATURE ════════════════════════════════════════════════════════════ */
+#feature {
+  background:var(--surface);
+  position:relative; overflow:hidden;
+}
+.feature-bg-deco {
+  position:absolute; top:-120px; right:-120px; width:500px; height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(34,197,94,.06), transparent 70%);
+  pointer-events:none;
+}
+.feature-inner {
+  display:grid; grid-template-columns:1fr 1.1fr; gap:80px; align-items:start;
+}
+.feature-info { padding-top:8px; }
+.feature-benefits { list-style:none; margin-top:32px; display:flex; flex-direction:column; gap:18px; }
+.feature-benefits li {
+  display:flex; gap:14px; align-items:flex-start;
+  font-size:.93rem; color:var(--sub); line-height:1.6;
+}
+.fb-icon {
+  width:36px; height:36px; border-radius:10px; flex-shrink:0;
+  background:linear-gradient(135deg,rgba(34,197,94,.15),rgba(34,197,94,.05));
+  display:flex; align-items:center; justify-content:center;
+  margin-top:2px;
+}
+.fb-icon svg { width:18px; height:18px; }
+.feature-widget {
+  background:var(--bg); border-radius:24px; padding:40px;
+  box-shadow:0 8px 48px rgba(45,27,9,.1);
+  border:1px solid rgba(45,27,9,.06);
+}
+.widget-steps {
+  display:flex; gap:0; margin-bottom:36px; position:relative;
+}
+.widget-steps::before {
+  content:''; position:absolute; top:18px; left:18px; right:18px; height:2px;
+  background:rgba(45,27,9,.1); z-index:0;
+}
+.step-item {
+  flex:1; display:flex; flex-direction:column; align-items:center;
+  gap:8px; position:relative; z-index:1;
+}
+.step-dot {
+  width:36px; height:36px; border-radius:50%; border:2px solid rgba(45,27,9,.15);
+  background:var(--surface); display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-b); font-size:.8rem; font-weight:600; color:var(--sub);
+  transition:all .3s ease;
+}
+.step-dot.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+.step-dot.done { background:#16a34a; border-color:#16a34a; color:#fff; }
+.step-label { font-size:.72rem; font-weight:600; color:var(--sub); text-align:center; }
+.step-label.active { color:var(--primary); }
+
+.form-step { display:none; }
+.form-step.active { display:block; animation:fadeUp .4s ease; }
+.form-group { margin-bottom:20px; }
+.form-group label {
+  display:block; font-size:.82rem; font-weight:600; color:var(--text);
+  margin-bottom:8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%; padding:12px 16px;
+  border:1.5px solid rgba(45,27,9,.12);
+  border-radius:12px; background:var(--surface);
+  font-family:var(--font-b); font-size:.9rem; color:var(--text);
+  transition:border-color .2s, box-shadow .2s; outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color:var(--primary); box-shadow:0 0 0 3px rgba(34,197,94,.12);
+}
+.form-group textarea { resize:vertical; min-height:90px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-nav { display:flex; gap:12px; margin-top:24px; }
+.btn-next, .btn-prev, .btn-submit {
+  flex:1; padding:14px; border-radius:50px; font-family:var(--font-b);
+  font-size:.9rem; font-weight:600; cursor:pointer; border:none;
+  transition:all .25s ease;
+}
+.btn-next, .btn-submit {
+  background:linear-gradient(135deg,var(--primary),#16a34a);
+  color:#fff; box-shadow:0 4px 20px rgba(34,197,94,.3);
+}
+.btn-next:hover, .btn-submit:hover {
+  transform:translateY(-2px); box-shadow:0 8px 32px rgba(34,197,94,.4);
+}
+.btn-prev {
+  background:transparent; border:1.5px solid rgba(45,27,9,.15);
+  color:var(--sub); flex:0.6;
+}
+.btn-prev:hover { border-color:var(--text); color:var(--text); }
+.widget-success {
+  display:none; text-align:center; padding:20px 0;
+}
+.widget-success.show { display:block; animation:scaleIn .5s ease; }
+.success-icon {
+  width:72px; height:72px; border-radius:50%;
+  background:linear-gradient(135deg,rgba(34,197,94,.15),rgba(34,197,94,.05));
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 20px;
+}
+.success-icon svg { width:36px; height:36px; }
+@media(max-width:768px){
+  .feature-inner { grid-template-columns:1fr; gap:40px; }
+  .form-row { grid-template-columns:1fr; }
+  .feature-widget { padding:24px 20px; }
+}
+
+/* ═══ STATS ══════════════════════════════════════════════════════════════ */
+#stats {
+  background:linear-gradient(135deg,#1a1208 0%,#2D1B09 50%,#1a2e14 100%);
+  position:relative; overflow:hidden;
+}
+.stats-grain::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  opacity:.5; z-index:1;
+}
+.stats-deco {
+  position:absolute; top:-100px; left:50%; transform:translateX(-50%);
+  width:600px; height:600px; border-radius:50%;
+  background:radial-gradient(circle, rgba(34,197,94,.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+.stats-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:40px; position:relative; z-index:2;
+}
+.stat-block { text-align:center; padding:40px 20px; }
+.stat-num {
+  font-family:var(--font-h); font-size:clamp(48px,6vw,80px);
+  font-weight:600; color:#fff; display:block; line-height:1;
+  margin-bottom:8px;
+}
+.stat-label {
+  font-size:.9rem; color:rgba(255,255,255,.55); font-weight:400; letter-spacing:.02em;
+}
+.stat-accent { color:var(--primary); }
+.stats-divider {
+  width:1px; background:rgba(255,255,255,.08);
+  margin:40px 0;
+}
+@media(max-width:600px){
+  .stats-grid { grid-template-columns:1fr; gap:0; }
+  .stat-block { border-bottom:1px solid rgba(255,255,255,.08); }
+  .stat-block:last-child { border-bottom:none; }
+}
+
+/* ═══ POR QUÉ ELEGIRNOS ══════════════════════════════════════════════════ */
+#porque { background:var(--bg); }
+.porque-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:36px;
+}
+.porque-card {
+  padding:36px 32px; border-radius:var(--radius);
+  background:var(--surface); box-shadow:var(--shadow);
+  border:1px solid rgba(45,27,9,.06);
+  position:relative; overflow:hidden;
+}
+.porque-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--primary), #16a34a);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .35s ease;
+}
+.porque-card:hover::after { transform:scaleX(1); }
+.porque-icon {
+  width:60px; height:60px; border-radius:18px; margin-bottom:24px;
+  background:linear-gradient(135deg,rgba(34,197,94,.12),rgba(34,197,94,.04));
+  display:flex; align-items:center; justify-content:center;
+}
+.porque-icon svg { width:28px; height:28px; }
+.porque-title {
+  font-family:var(--font-h); font-size:1.35rem; font-weight:600;
+  color:var(--text); margin-bottom:12px;
+}
+.porque-desc { font-size:.9rem; color:var(--sub); line-height:1.7; }
+@media(max-width:768px){
+  .porque-grid { grid-template-columns:1fr; }
+}
+
+/* ═══ TESTIMONIOS ════════════════════════════════════════════════════════ */
+#testimonios { background:var(--surface); }
+.testi-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+.testi-card {
+  background:var(--bg); border-radius:var(--radius); padding:32px 28px;
+  box-shadow:var(--shadow); border:1px solid rgba(45,27,9,.06);
+}
+.testi-stars { display:flex; gap:4px; margin-bottom:16px; }
+.testi-stars svg { width:16px; height:16px; }
+.testi-text {
+  font-size:.93rem; color:var(--text); line-height:1.7;
+  font-style:italic; margin-bottom:24px;
+  font-family:var(--font-h); font-size:1.05rem;
+}
+.testi-author { display:flex; align-items:center; gap:14px; }
+.testi-avatar {
+  width:44px; height:44px; border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),#16a34a);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-b); font-size:.85rem; font-weight:600; color:#fff;
+  flex-shrink:0;
+}
+.testi-name { font-weight:600; font-size:.9rem; color:var(--text); }
+.testi-role { font-size:.8rem; color:var(--sub); }
+@media(max-width:768px){
+  .testi-grid { grid-template-columns:1fr; }
+}
+
+/* ═══ GALERÍA ════════════════════════════════════════════════════════════ */
+#galeria { background:var(--bg); }
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,240px);
+  gap:16px;
+}
+.gallery-item {
+  border-radius:var(--radius); overflow:hidden;
+  position:relative; cursor:pointer;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.gallery-item:hover { transform:scale(1.03); box-shadow:0 20px 48px rgba(0,0,0,.15); }
+.gallery-item:first-child { grid-row:span 2; }
+.gallery-bg {
+  width:100%; height:100%;
+  display:flex; align-items:flex-end; padding:20px;
+  position:relative;
+}
+.gallery-bg::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.55) 100%);
+}
+.gallery-label {
+  font-family:var(--font-h); font-size:1.1rem; font-style:italic;
+  color:#fff; position:relative; z-index:1; text-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+.gi-1 { background:linear-gradient(145deg,#D4A017,#8B5A00); }
+.gi-2 { background:linear-gradient(145deg,#16a34a,#052e0a); }
+.gi-3 { background:linear-gradient(145deg,#B45309,#78350F); }
+.gi-4 { background:linear-gradient(145deg,#854D0E,#451A03); }
+.gi-5 { background:linear-gradient(145deg,#166534,#052e16); }
+.gi-6 { background:linear-gradient(145deg,#92400E,#3B1A04); }
+@media(max-width:768px){
+  .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .gallery-item:first-child { grid-row:span 1; }
+}
+@media(max-width:480px){
+  .gallery-grid { grid-template-columns:1fr; }
+}
+
+/* ═══ CONTACTO ════════════════════════════════════════════════════════════ */
+#contacto { background:var(--surface); }
+.contact-inner {
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;
+}
+.contact-info { display:flex; flex-direction:column; gap:28px; }
+.contact-item {
+  display:flex; gap:16px; align-items:flex-start;
+}
+.contact-item-icon {
+  width:48px; height:48px; border-radius:14px; flex-shrink:0;
+  background:linear-gradient(135deg,rgba(34,197,94,.12),rgba(34,197,94,.04));
+  display:flex; align-items:center; justify-content:center;
+}
+.contact-item-icon svg { width:22px; height:22px; }
+.contact-item-title { font-weight:600; font-size:.9rem; color:var(--text); margin-bottom:4px; }
+.contact-item-val { font-size:.88rem; color:var(--sub); line-height:1.6; }
+.map-placeholder {
+  background:linear-gradient(135deg, rgba(34,197,94,.08), rgba(22,163,74,.04));
+  border-radius:24px; padding:40px; border:1.5px dashed rgba(34,197,94,.3);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:16px; min-height:280px; text-align:center;
+}
+.map-pin-circle {
+  width:72px; height:72px; border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),#16a34a);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 24px rgba(34,197,94,.3);
+  animation:floatY 3s ease-in-out infinite;
+}
+.map-pin-circle svg { width:32px; height:32px; }
+.map-title { font-family:var(--font-h); font-size:1.2rem; color:var(--text); }
+.map-sub { font-size:.85rem; color:var(--sub); }
+.btn-map {
+  display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,var(--primary),#16a34a);
+  color:#fff; border-radius:50px; padding:12px 28px;
+  font-family:var(--font-b); font-size:.88rem; font-weight:600;
+  text-decoration:none; cursor:pointer; border:none;
+  transition:transform .25s, box-shadow .25s;
+  box-shadow:0 4px 16px rgba(34,197,94,.3);
+}
+.btn-map:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(34,197,94,.4); }
+.horario-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.hor-item { font-size:.82rem; color:var(--sub); }
+.hor-day { font-weight:600; color:var(--text); }
+@media(max-width:768px){
+  .contact-inner { grid-template-columns:1fr; gap:40px; }
+}
+
+/* ═══ FOOTER ═════════════════════════════════════════════════════════════ */
+footer {
+  background:linear-gradient(135deg,#1a1208,#2D1B09);
+  color:rgba(255,255,255,.7); padding:64px 5% 40px;
+  position:relative; overflow:hidden;
+}
+footer::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(34,197,94,.4), transparent);
+}
+.footer-inner {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1.4fr 1fr 1fr;
+  gap:60px; margin-bottom:56px;
+}
+.footer-brand-name {
+  font-family:var(--font-h); font-size:1.6rem; font-weight:600;
+  color:#fff; margin-bottom:10px;
+}
+.footer-brand-name span { color:var(--primary); }
+.footer-slogan {
+  font-family:var(--font-h); font-style:italic;
+  color:rgba(255,255,255,.5); font-size:1rem; margin-bottom:24px;
+}
+.footer-socials { display:flex; gap:12px; }
+.social-btn {
+  width:40px; height:40px; border-radius:12px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; text-decoration:none;
+  transition:background .25s, transform .25s;
+}
+.social-btn:hover { background:rgba(34,197,94,.2); transform:translateY(-2px); }
+.social-btn svg { width:18px; height:18px; }
+.footer-col-title {
+  font-family:var(--font-b); font-size:.8rem; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(255,255,255,.4); margin-bottom:20px;
+}
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.footer-links a {
+  color:rgba(255,255,255,.55); text-decoration:none; font-size:.9rem;
+  transition:color .2s;
+}
+.footer-links a:hover { color:#fff; }
+.footer-bottom {
+  max-width:1200px; margin:0 auto;
+  display:flex; flex-wrap:wrap; gap:16px;
+  justify-content:space-between; align-items:center;
+  padding-top:32px; border-top:1px solid rgba(255,255,255,.08);
+  font-size:.82rem; color:rgba(255,255,255,.35);
+}
+@media(max-width:768px){
+  .footer-inner { grid-template-columns:1fr; gap:36px; }
+}
+
+/* ═══ WA FLOAT ═══════════════════════════════════════════════════════════ */
+.wa-float {
+  position:fixed; bottom:24px; right:24px; z-index:9999;
+  width:60px; height:60px; border-radius:50%;
+  background:#25D366; box-shadow:0 8px 32px rgba(37,211,102,.45);
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none; cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.wa-float:hover { transform:scale(1.1); box-shadow:0 12px 40px rgba(37,211,102,.6); }
+.wa-float:hover .wa-tooltip { opacity:1; transform:translateX(0); }
+.wa-tooltip {
+  position:absolute; right:70px;
+  background:rgba(0,0,0,.75); color:#fff;
+  font-size:.78rem; font-weight:600; white-space:nowrap;
+  border-radius:8px; padding:6px 12px;
+  opacity:0; transform:translateX(8px);
+  transition:opacity .2s, transform .2s; pointer-events:none;
+}
+.wa-float svg { width:30px; height:30px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ NAV ═══════════════════════════════════ -->
+<nav role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Pan Concordia<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#feature">Reservas</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#feature" class="nav-cta nav-cta-desktop">Hacer Pedido</a>
+    <button id="menu-btn" aria-label="Abrir menú" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D1B09" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" role="menu">
+    <a href="#servicios" role="menuitem">Servicios</a>
+    <a href="#feature" role="menuitem">Reservas</a>
+    <a href="#galeria" role="menuitem">Galería</a>
+    <a href="#contacto" role="menuitem">Contacto</a>
+    <a href="#feature" class="mob-cta" role="menuitem">Hacer Pedido Anticipado</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════ HERO ══════════════════════════════════ -->
+<section id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero-inner container">
+    <div class="hero-content">
+      <div class="hero-badge reveal d1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#22C55E">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17 5.8 21.3l2.4-7.4L2 9.4h7.6z"/>
+        </svg>
+        Más de 20 años horneando en Táchira
+      </div>
+      <h1 class="hero-headline reveal d2">
+        <em>El sabor artesanal</em><br>
+        que San Cristóbal<br>
+        lleva en el corazón
+      </h1>
+      <p class="hero-sub reveal d3">
+        Pan fresco cada mañana, tortas personalizadas y pasteles que cuentan historias. 
+        Hechos con harina, amor y la tradición tachirense que nos define desde hace más de dos décadas.
+      </p>
+      <div class="hero-actions reveal d4">
+        <a href="#feature" class="btn-primary btn-shine">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Pedido Anticipado
+        </a>
+        <a href="#servicios" class="btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/>
+          </svg>
+          Ver productos
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual reveal-r d3">
+      <div class="hero-deco-1"></div>
+      <div class="hero-deco-2"></div>
+      <div class="hero-bread-circle float">
+        <svg class="hero-bread-svg" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Pan artesanal ilustrado -->
+          <ellipse cx="100" cy="110" rx="72" ry="22" fill="rgba(139,90,43,0.15)"/>
+          <!-- Hogaza de pan -->
+          <path d="M40 95 Q40 58 100 48 Q160 58 160 95 Q160 118 100 122 Q40 118 40 95Z" fill="#D4830A" opacity=".9"/>
+          <path d="M48 90 Q48 60 100 52 Q152 60 152 90 Q152 110 100 115 Q48 110 48 90Z" fill="#E8991A"/>
+          <path d="M58 82 Q58 62 100 56 Q142 62 142 82 Q142 100 100 104 Q58 100 58 82Z" fill="#F5B82E"/>
+          <!-- Corte superior decorativo -->
+          <path d="M72 64 Q100 54 128 64" stroke="rgba(120,60,10,.4)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M80 70 Q100 62 120 70" stroke="rgba(120,60,10,.3)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- Vapor / aroma -->
+          <path d="M85 44 Q87 36 85 28" stroke="rgba(200,150,80,.4)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M100 40 Q102 30 100 20" stroke="rgba(200,150,80,.35)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M115 44 Q117 34 115 26" stroke="rgba(200,150,80,.3)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- Trigo decorativo -->
+          <circle cx="155" cy="45" r="6" fill="rgba(245,184,46,.4)" stroke="rgba(180,120,20,.3)" stroke-width="1"/>
+          <circle cx="168" cy="52" r="4" fill="rgba(245,184,46,.3)" stroke="rgba(180,120,20,.2)" stroke-width="1"/>
+          <circle cx="32" cy="55" r="5" fill="rgba(245,184,46,.35)" stroke="rgba(180,120,20,.25)" stroke-width="1"/>
+          <circle cx="22" cy="68" r="3.5" fill="rgba(245,184,46,.25)" stroke="rgba(180,120,20,.2)" stroke-width="1"/>
+          <!-- Estrella decorativa -->
+          <path d="M170 30 L172 24 L174 30 L180 30 L175 34 L177 40 L172 36 L167 40 L169 34 L164 30Z" fill="rgba(34,197,94,.35)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SERVICIOS ════════════════════════════ -->
+<section id="servicios">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">Nuestros Productos</span>
+      <h2 class="section-title reveal d1">Horneado con alma tachirense</h2>
+      <p class="section-sub reveal d2">Cada pieza que sale de nuestro horno lleva ingredientes seleccionados y décadas de oficio artesanal.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card card-lift reveal d1">
+        <div class="service-icon">
+          <svg viewBox="0 0 26 26" fill="none" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 14 Q5 8 13 6 Q21 8 21 14 Q21 19 13 20 Q5 19 5 14Z"/>
+            <path d="M8 13 Q13 10 18 13"/>
+            <path d="M10 9 Q13 6 16 9"/>
+          </svg>
+        </div>
+        <div class="service-name">Pan Artesanal Fresco</div>
+        <div class="service-desc">Hogazas, canillas y panes de leche horneados cada mañana. La corteza crujiente y el interior esponjoso que toda familia tachirense merece.</div>
+        <span class="service-price">Desde Bs. 150</span>
+      </div>
+
+      <div class="service-card card-lift reveal d2">
+        <div class="service-icon">
+          <svg viewBox="0 0 26 26" fill="none" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="12" width="18" height="10" rx="2"/>
+            <path d="M8 12 Q8 6 13 5 Q18 6 18 12"/>
+            <line x1="13" y1="5" x2="13" y2="3"/>
+            <path d="M7 16 Q13 14 19 16"/>
+          </svg>
+        </div>
+        <div class="service-name">Tortas Personalizadas</div>
+        <div class="service-desc">Tortas de cumpleaños, aniversario y celebración diseñadas a tu medida. Fondant, buttercream y decoraciones únicas para cada historia.</div>
+        <span class="service-price">Desde Bs. 2.500</span>
+      </div>
+
+      <div class="service-card card-lift reveal d3">
+        <div class="service-icon">
+          <svg viewBox="0 0 26 26" fill="none" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 18 L8 10 Q8 5 13 5 Q18 5 18 10 L18 18"/>
+            <line x1="6" y1="18" x2="20" y2="18"/>
+            <path d="M10 8 Q13 6 16 8"/>
+            <circle cx="13" cy="21" r="2"/>
+          </svg>
+        </div>
+        <div class="service-name">Pasteles y Milhojas</div>
+        <div class="service-desc">Pasteles de capas, milhojas con crema pastelera y pays de frutas. Postres finos para los paladares más exigentes de San Cristóbal.</div>
+        <span class="service-price">Desde Bs. 800</span>
+      </div>
+
+      <div class="service-card card-lift reveal d4">
+        <div class="service-icon">
+          <svg viewBox="0 0 26 26" fill="none" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13" cy="10" r="5"/>
+            <path d="M8 10 Q8 5 13 4 Q18 5 18 10"/>
+            <path d="M6 18 Q6 14 13 14 Q20 14 20 18 L20 22 L6 22Z"/>
+          </svg>
+        </div>
+        <div class="service-name">Ponqués y Cupcakes</div>
+        <div class="service-desc">Ponqués venezolanos con pasitas, cupcakes decorados y muffins para merienda. Ideales para compartir en familia o regalar con cariño.</div>
+        <span class="service-price">Desde Bs. 300</span>
+      </div>
+
+      <div class="service-card card-lift reveal d5">
+        <div class="service-icon">
+          <svg viewBox="0 0 26 26" fill="none" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="10" width="20" height="12" rx="3"/>
+            <path d="M7 10 L7 7 Q7 4 10 4 L16 4 Q19 4 19 7 L19 10"/>
+            <line x1="9" y1="15" x2="17" y2="15"/>
+            <line x1="11" y1="18" x2="15" y2="18"/>
+          </svg>
+        </div>
+        <div class="service-name">Bandejas para Eventos</div>
+        <div class="service-desc">Surtidos de panes dulces y salados, bizcochitos y mini pasteles para bautizos, matrimonios y celebraciones empresariales en Táchira.</div>
+        <span class="service-price">Desde Bs. 5.000</span>
+      </div>
+
+      <div class="service-card card-lift reveal d6">
+        <div class="service-icon">
+          <svg viewBox="0 0 26 26" fill="none" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 20 Q4 14 8 10 Q10 7 13 7 Q16 7 18 10 Q22 14 20 20Z"/>
+            <path d="M13 7 L13 4"/>
+            <path d="M10 20 Q10 16 13 15 Q16 16 16 20"/>
+            <line x1="8" y1="20" x2="18" y2="20"/>
+          </svg>
+        </div>
+        <div class="service-name">Pan de Jamón Navideño</div>
+        <div class="service-desc">La tradición venezolana en su mejor expresión. Pan de jamón con aceitunas, pasitas y tocineta en temporada navideña. Pedidos anticipados disponibles.</div>
+        <span class="service-price">Desde Bs. 1.200</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ FEATURE ══════════════════════════════ -->
+<section id="feature">
+  <div class="feature-bg-deco"></div>
+  <div class="container">
+    <div class="feature-inner">
+      <div class="feature-info reveal-l">
+        <span class="section-label">Pedidos Anticipados</span>
+        <h2 class="section-title">Reserva tu pedido<br><em style="font-style:italic;color:var(--primary);">al instante</em></h2>
+        <p class="section-sub">Elige tu producto, selecciona el día y horario de retiro y recibe la confirmación directamente por WhatsApp. Sin filas, sin esperas.</p>
+        <ul class="feature-benefits">
+          <li>
+            <div class="fb-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round">
+                <rect x="3" y="4" width="14" height="14" rx="2"/><line x1="7" y1="2" x2="7" y2="6"/><line x1="13" y1="2" x2="13" y2="6"/><line x1="3" y1="9" x2="17" y2="9"/>
+              </svg>
+            </div>
+            <div><strong style="color:var(--text);font-size:.92rem;">Horario flexible:</strong> escoge el día y la hora exacta de retiro en nuestra panadería.</div>
+          </li>
+          <li>
+            <div class="fb-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round">
+                <path d="M17 11a8 8 0 11-15.5-2.5"/><path d="M17 11V7l-3 3 3 3"/>
+              </svg>
+            </div>
+            <div><strong style="color:var(--text);font-size:.92rem;">Confirmación inmediata:</strong> te respondemos por WhatsApp en menos de 2 horas hábiles.</div>
+          </li>
+          <li>
+            <div class="fb-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round">
+                <path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/>
+              </svg>
+            </div>
+            <div><strong style="color:var(--text);font-size:.92rem;">Garantía de frescura:</strong> tu pedido se prepara el mismo día de retiro para máxima calidad.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="feature-widget reveal-r d2">
+        <!-- Pasos -->
+        <div class="widget-steps">
+          <div class="step-item">
+            <div class="step-dot active" id="dot-1">1</div>
+            <div class="step-label active" id="lbl-1">Tu pedido</div>
+          </div>
+          <div class="step-item">
+            <div class="step-dot" id="dot-2">2</div>
+            <div class="step-label" id="lbl-2">Fecha y hora</div>
+          </div>
+          <div class="step-item">
+            <div class="step-dot" id="dot-3">3</div>
+            <div class="step-label" id="lbl-3">Tus datos</div>
+          </div>
+        </div>
+
+        <!-- PASO 1 -->
+        <div class="form-step active" id="step-1">
+          <div class="form-group">
+            <label for="producto">¿Qué deseas pedir?</label>
+            <select id="producto">
+              <option value="">Selecciona un producto…</option>
+              <option value="Pan Artesanal Fresco">Pan Artesanal Fresco</option>
+              <option value="Torta Personalizada">Torta Personalizada</option>
+              <option value="Pasteles y Milhojas">Pasteles y Milhojas</option>
+              <option value="Ponqués y Cupcakes">Ponqués y Cupcakes</option>
+              <option value="
+</body>
+</html>
